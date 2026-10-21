@@ -147,8 +147,8 @@ Ref: approvals.(request_id, applied_approval_route_step_id) > applied_approval_r
 Table approval_policies {
   id uuid [pk]
   tenant_id uuid [not null, ref: > tenants.id]
-  policy_name varchar(100) [not null, unique]
-  internal_organization_id uuid [not null, ref: > internal_organizations.id]
+  policy_name varchar(100) [not null]
+  internal_organization_id uuid [not null]
   request_type text [not null,check:
     `request_type IN (
       'transportation_expenses',
@@ -156,19 +156,22 @@ Table approval_policies {
       'equipment_purchase_expenses'
     )`]
   min_amount int [not null, note: "0の場合は金額条件なし"]
-  approval_route_id uuid [not null, ref: > approval_routes.id]
+  approval_route_id uuid [not null]
   indexes {
   (tenant_id, policy_name) [unique]
   (tenant_id, internal_organization_id, request_type, min_amount) [unique]
 
   }
 }
+Ref: approval_policies.(internal_organization_id, tenant_id) > internal_organizations.(id, tenant_id)
+Ref: approval_policies.(approval_route_id, tenant_id) > approval_routes.(id, tenant_id)
 
 Table approval_routes {
   id uuid [pk]
   tenant_id uuid [not null, ref: > tenants.id]
   name varchar(100) [not null]
   indexes {
+  (id, tenant_id) [unique]
   (tenant_id, name) [unique]
   }
 }
