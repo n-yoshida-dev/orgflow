@@ -4,7 +4,7 @@
 
 OrgFlow は、申請・承認フローを題材にした業務ワークフローアプリケーションです。
 
-現在は Phase 1 として、Java / Spring Boot による API 実装を中心に進めています。
+Java / Spring Boot の API を、ログインから申請の下書き作成まで実装しました。申請の提出より先は、一時停止中です。
 
 ## この README の位置づけ
 
@@ -187,7 +187,7 @@ curl -X POST http://localhost:8080/login \
 ログイン確認用の seed user は、以下を参照してください。
 
 ```text
-api/src/main/resources/db/migration/V2__seed_users.sql
+api/src/main/resources/db/seed/V2__seed_users.sql
 ```
 
 ### Bearer token を付けて保護 API を呼び出す
