@@ -47,6 +47,9 @@ public class Request {
     return r;
   }
 
+  // request を書く
+  // 中身は ADR-037 と ADR-039 に沿って「draft かを確かめる → 0 円かを確かめる → in_progress に変える」
+
   @Id
   @Column(name = "id")
   private UUID id;
